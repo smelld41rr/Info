@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f1f7f4;
+  --card: #fff;
+  --line: #cadbd2;
+  --control: #87a198;
+  --text: #0b2119;
+  --muted: #516960;
+  --muted-on-bg: var(--muted);
+  --accent: #007442;
+  --accent-hover: #005832;
+  --accent-soft: #dcf6e8;
+  --on-accent: white;
+  --success: var(--accent);
+  --danger: #b91c1c;
+  --skeleton: #e1ebe7;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #060a09;
+  --card: #0d1412;
+  --line: #23362e;
+  --control: #385349;
+  --text: #eef7f1;
+  --muted: #99afa6;
+  --accent: #58ff99;
+  --accent-hover: #8affb7;
+  --accent-soft: #123222;
+  --on-accent: #04200e;
+  --danger: #ff9090;
+  --skeleton: #1c3028;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-muted-on-bg: var(--muted-on-bg);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-skeleton: var(--skeleton);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'JetBrains Mono Variable', monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-card: 8px;
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04);
+  --shadow-float: 0 8px 24px rgb(17 24 39 / 0.14);
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@utility panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body {
+  background-image: radial-gradient(ellipse at 65% 15%, color-mix(in srgb,var(--accent) 5%,transparent), transparent 52%),
+    linear-gradient(to right, #65957c0b 1px, transparent 1px),
+    linear-gradient(#65957c0b 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+}
+header { background: var(--bg); }
+header .shell { height: 74px; }
+.online, .console-title, .samples h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px var(--font-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.online {
+  color: var(--accent);
+  font-size: 11px;
+  padding-right: 22px;
+  margin-right: 10px;
+  border-right: 1px solid var(--line);
+}
+.online i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 48px 0 40px;
+}
+.hero h1 {
+  font-size: clamp(40px,5vw,62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.065em;
+}
+.hero h1 span, .console-title svg, .samples h2 svg { color: var(--accent); }
+.hero p { margin-top: 16px; color: var(--muted); font-size: 16px; }
+.fingerprint {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 51%;
+  height: 100%;
+  z-index: -1;
+  color: var(--accent);
+  background: radial-gradient(circle at 54% 50%,var(--accent-soft),transparent 44%);
+  mask-image: radial-gradient(ellipse, black 42%, transparent 73%);
+}
+.scan { filter: drop-shadow(0 0 5px currentColor); animation: scan 5s ease-in-out infinite alternate; }
+@keyframes scan { from {transform: translateY(-55px)} to {transform: translateY(55px)} }
+.console { border-color: var(--control); }
+.console-title { border-bottom: 1px solid var(--line); padding: 14px 24px; }
+.console-title span {
+  margin-left: auto;
+  width: 55px;
+  height: 12px;
+  background: repeating-linear-gradient(-60deg, var(--control) 0 3px, transparent 3px 6px);
+}
+.console-body { padding: 24px; }
+.console form .bg-card { background: var(--bg); }
+.console button[type=submit] { font: bold 16px var(--font-mono); }
+.mask-note { display: flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+.samples { margin: 15px 0 30px; }
+.samples h2::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-left: 8px; }
+.samples ul { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 17px; }
+.samples button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 15px 17px;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-weight: 550;
+  font-size: 14px;
+  transition: background .2s, border-color .2s;
+}
+.samples button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.samples button svg { grid-area: 1 / 2; color: var(--accent); }
+.sample-number { color: var(--muted); font: 13px var(--font-mono); }
+footer.shell { border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 850px) {
+  .samples ul { grid-template-columns: repeat(2,1fr); }
+  .fingerprint { width: 43%; }
+}
+@media (max-width: 639px) {
+  .hero { padding: 32px 0 24px; }
+  .hero h1 { font-size: clamp(25px,7vw,40px); }
+  .hero p { font-size: 14px; }
+  .fingerprint { width: 39%; height: 78%; right: -12px; }
+  .console-title, .console-body { padding: 15px; }
+  .samples ul { gap: 8px; }
+  .samples button { padding: 12px 9px; font-size: 13px; }
+  .sample-number { font-size: 11px; grid-column: span 2; }
+  .online { font-size: 10px; padding-right: 10px; margin-right: 0; }
+  .shell { padding-inline: 14px; }
+}
+@media (max-width: 390px) {
+  .samples button svg, .online { display: none; }
+  .samples button { grid-template-columns: 1fr; gap: 5px 0; }
+}
